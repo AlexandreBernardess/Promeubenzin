@@ -1,0 +1,1588 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Álbum Digital da Nossa História — Xande &amp; Rute</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: Tipografia Clássica Editorial -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --bg-wine: #1a070c;
+      --cover-top: #5b1725;
+      --cover-bottom: #3d0d17;
+      --paper: #f6efe2;
+      --paper-warm: #ede2cc;
+      --gold: #c9a468;
+      --gold-bright: #e7c98b;
+      --rose-gold: #e6b8bc;
+      --ink: #2f171b;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background-color: var(--bg-wine);
+      color: var(--paper);
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      user-select: none;
+    }
+
+    .font-serif-editorial { font-family: 'Cormorant Garamond', Georgia, serif; }
+    .font-display { font-family: 'Playfair Display', Georgia, serif; }
+
+    /* Fundo vinho profundo com iluminação radial suave */
+    .velvet-bg {
+      background:
+        radial-gradient(circle at 50% 42%, rgba(108, 25, 44, 0.36) 0%, rgba(38, 8, 16, 0.72) 52%, #130408 100%);
+    }
+
+    /* Palco 3D do livro */
+    .book-stage {
+      perspective: 1600px;
+    }
+
+    .book-shell {
+      position: relative;
+      width: 100%;
+      max-width: 400px;
+      height: 100%;
+      max-height: 610px;
+      aspect-ratio: 3 / 4.35;
+      border-radius: 6px 16px 16px 6px;
+      box-shadow:
+        0 26px 60px rgba(0, 0, 0, 0.76),
+        0 0 0 1px rgba(201, 164, 104, 0.3),
+        inset 12px 0 22px rgba(0, 0, 0, 0.32);
+      overflow: hidden;
+      background: var(--cover-bottom);
+      transform-style: preserve-3d;
+    }
+
+    @media (max-height: 760px) {
+      .book-shell {
+        max-height: calc(100dvh - 130px);
+        width: auto;
+        max-width: calc(100vw - 24px);
+      }
+    }
+
+    /* Lombada sombreada realista */
+    .book-spine {
+      position: absolute;
+      inset: 0 auto 0 0;
+      width: 22px;
+      background: linear-gradient(
+        90deg,
+        rgba(10, 2, 5, 0.56) 0%,
+        rgba(255, 255, 255, 0.08) 26%,
+        rgba(16, 3, 7, 0.24) 55%,
+        transparent 100%
+      );
+      pointer-events: none;
+      z-index: 30;
+    }
+
+    /* Camada da página e transições de virar folha */
+    .page-layer {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      transform-origin: left center;
+      backface-visibility: hidden;
+      overflow: hidden;
+    }
+
+    .page-enter-next {
+      animation: pageTurnNext 0.48s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    .page-enter-prev {
+      animation: pageTurnPrev 0.48s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    @keyframes pageTurnNext {
+      0% { opacity: 0.2; transform: translateX(16px) rotateY(-18deg) scale(0.985); }
+      100% { opacity: 1; transform: translateX(0) rotateY(0deg) scale(1); }
+    }
+
+    @keyframes pageTurnPrev {
+      0% { opacity: 0.2; transform: translateX(-16px) rotateY(16deg) scale(0.985); }
+      100% { opacity: 1; transform: translateX(0) rotateY(0deg) scale(1); }
+    }
+
+    /* Texturas puras em CSS (sem imagens) */
+    .cover-surface {
+      background:
+        radial-gradient(circle at 30% 18%, rgba(230, 184, 188, 0.14), transparent 55%),
+        repeating-linear-gradient(45deg, rgba(0, 0, 0, 0.035) 0px, rgba(0, 0, 0, 0.035) 2px, transparent 2px, transparent 5px),
+        linear-gradient(160deg, var(--cover-top) 0%, var(--cover-bottom) 100%);
+    }
+
+    .paper-surface {
+      background-color: var(--paper);
+      background-image:
+        radial-gradient(circle at 82% 14%, rgba(255, 255, 255, 0.55), transparent 55%),
+        radial-gradient(circle at 18% 88%, rgba(190, 152, 92, 0.16), transparent 55%);
+      color: var(--ink);
+    }
+
+    .paper-lined {
+      background-color: #fbf6eb;
+      background-image: repeating-linear-gradient(
+        transparent,
+        transparent 27px,
+        rgba(201, 164, 104, 0.24) 28px
+      );
+      line-height: 28px;
+    }
+
+    .endpaper-surface {
+      background-color: #410e1b;
+      background-image:
+        radial-gradient(circle at 50% 50%, rgba(201, 164, 104, 0.28) 1.4px, transparent 1.8px),
+        radial-gradient(circle at 0% 0%, rgba(230, 184, 188, 0.2) 1px, transparent 1.4px);
+      background-size: 24px 24px;
+    }
+
+    /* Lacre de cera 3D em CSS */
+    .wax-seal {
+      background: radial-gradient(circle at 32% 28%, #c73252 0%, #8c1631 54%, #520919 100%);
+      box-shadow:
+        0 8px 18px rgba(0, 0, 0, 0.45),
+        inset 0 2px 5px rgba(255, 204, 214, 0.42),
+        inset 0 -4px 7px rgba(32, 2, 9, 0.68);
+    }
+
+    /* Flip-clock */
+    .flip-digit {
+      background: linear-gradient(180deg, #1b2442 0%, #111830 49%, #0b1022 50%, #17203d 100%);
+      border: 1px solid rgba(201, 164, 104, 0.7);
+      box-shadow: 0 3px 8px rgba(0, 0, 0, 0.4);
+      position: relative;
+    }
+    .flip-digit::after {
+      content: '';
+      position: absolute;
+      left: 0; right: 0; top: 50%;
+      height: 1px;
+      background: rgba(0, 0, 0, 0.5);
+    }
+
+    /* Animações */
+    @keyframes gentlePulse {
+      0%, 100% { transform: scale(1); opacity: 0.9; }
+      50% { transform: scale(1.08); opacity: 1; }
+    }
+    .pulse-soft { animation: gentlePulse 2.6s ease-in-out infinite; }
+
+    @keyframes twinkle {
+      0%, 100% { opacity: 0.25; transform: scale(0.85); }
+      50% { opacity: 1; transform: scale(1.2); }
+    }
+    .star-twinkle { animation: twinkle 2.8s ease-in-out infinite; }
+
+    @keyframes stampPop {
+      0% { transform: scale(1.8) rotate(-18deg); opacity: 0; }
+      65% { transform: scale(0.92) rotate(-6deg); opacity: 1; }
+      100% { transform: scale(1) rotate(-8deg); opacity: 1; }
+    }
+    .stamp-pop { animation: stampPop 0.34s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+
+    @keyframes sparkleDrop {
+      0% { transform: translateY(-6px) rotate(0deg) scale(0.75); opacity: 1; }
+      100% { transform: translateY(140px) rotate(220deg) scale(1.1); opacity: 0; }
+    }
+    .sparkle-bit {
+      position: absolute;
+      pointer-events: none;
+      animation: sparkleDrop 1.4s ease-out forwards;
+      z-index: 40;
+    }
+
+    /* Scroll interno discreto */
+    .soft-scroll {
+      overflow-y: auto;
+      scrollbar-width: thin;
+      scrollbar-color: rgba(163, 124, 58, 0.35) transparent;
+    }
+    .soft-scroll::-webkit-scrollbar { width: 4px; }
+    .soft-scroll::-webkit-scrollbar-thumb {
+      background: rgba(163, 124, 58, 0.38);
+      border-radius: 99px;
+    }
+  </style>
+</head>
+<body class="velvet-bg flex flex-col h-[100dvh] w-screen overflow-hidden">
+
+  <!-- BARRA SUPERIOR DISCRETA -->
+  <header class="relative z-20 flex items-center justify-between px-3 sm:px-4 py-2.5 max-w-lg w-full mx-auto">
+    <button id="btnGoCover" type="button" title="Voltar para a Capa"
+      class="w-10 h-10 rounded-full flex items-center justify-center text-[#f6efe2]/80 hover:text-white hover:bg-white/10 active:scale-95 transition">
+      <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 19.5L8.25 12l7.5-7.5" />
+      </svg>
+    </button>
+
+    <div class="flex-1 text-center px-2 truncate">
+      <p id="topBarTitle" class="text-xs sm:text-sm tracking-wide text-[#f6efe2]/90 truncate"></p>
+    </div>
+
+    <button id="btnOpenSettings" type="button" title="Personalizar textos e data"
+      class="w-10 h-10 rounded-full flex items-center justify-center text-[#f6efe2]/85 hover:text-white hover:bg-white/10 active:scale-95 transition">
+      <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15" />
+      </svg>
+    </button>
+  </header>
+
+  <!-- PALCO CENTRAL DO LIVRO -->
+  <main class="relative z-10 flex-1 flex items-center justify-center px-3 sm:px-5 min-h-0 book-stage">
+    <div id="bookShell" class="book-shell">
+      <div class="book-spine"></div>
+      <div id="pageMount" class="page-layer"></div>
+    </div>
+  </main>
+
+  <!-- BARRA INFERIOR DE NAVEGAÇÃO -->
+  <footer class="relative z-20 px-3 sm:px-4 pt-2 pb-3.5 max-w-md w-full mx-auto">
+    <div class="flex items-center justify-between gap-1.5">
+      <!-- Marcador -> Sumário -->
+      <button id="btnSummary" type="button" title="Ir para o Sumário"
+        class="w-10 h-10 rounded-full flex items-center justify-center text-[#ebd8b9]/80 hover:text-[#f7dfb4] hover:bg-white/10 active:scale-95 transition">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.65" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M17.593 3.322c1.1.128 1.907 1.077 1.907 2.185V21L12 17.25 4.5 21V5.507c0-1.108.806-2.057 1.907-2.185a48.507 48.507 0 0111.186 0z" />
+        </svg>
+      </button>
+
+      <!-- Seta Esquerda -->
+      <button id="btnPrev" type="button" title="Página anterior"
+        class="w-10 h-10 rounded-full flex items-center justify-center text-[#ebd8b9]/85 hover:text-white hover:bg-white/10 active:scale-95 transition disabled:opacity-25">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.7" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 12h-15m0 0l6.75 6.75M4.5 12l6.75-6.75" />
+        </svg>
+      </button>
+
+      <!-- Indicador + Régua clicável -->
+      <div class="flex-1 flex flex-col items-center">
+        <span id="pageCounterText" class="text-[11px] tracking-wider text-[#f3e3c7]/90 font-medium mb-1.5">Capa</span>
+        <div id="pageRuler" data-no-swipe="true" class="flex items-end justify-center gap-1.5 h-4 w-full px-1 cursor-pointer touch-none"></div>
+      </div>
+
+      <!-- Seta Direita -->
+      <button id="btnNext" type="button" title="Próxima página"
+        class="w-10 h-10 rounded-full flex items-center justify-center text-[#ebd8b9]/85 hover:text-white hover:bg-white/10 active:scale-95 transition disabled:opacity-25">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.7" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12h15m0 0l-6.75-6.75M19.5 12l-6.75 6.75" />
+        </svg>
+      </button>
+
+      <!-- Botão de Som (Web Audio API) -->
+      <button id="btnAudio" type="button" title="Ligar ou desligar música"
+        class="w-10 h-10 rounded-full flex items-center justify-center text-[#ebd8b9]/80 hover:text-white hover:bg-white/10 active:scale-95 transition">
+        <svg id="iconAudioOff" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.7" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M17.25 9.75L19.5 12m0 0l2.25 2.25M19.5 12l2.25-2.25M19.5 12l-2.25 2.25m-10.5-6l4.72-4.72a.75.75 0 011.28.53v15.88a.75.75 0 01-1.28.53l-4.72-4.72H4.51c-.88 0-1.704-.507-1.938-1.354A9.01 9.01 0 012.25 12c0-.83.112-1.633.322-2.396C2.806 8.756 3.63 8.25 4.51 8.25H6.75z" />
+        </svg>
+        <svg id="iconAudioOn" class="w-5 h-5 hidden text-[#e7c98b]" fill="none" stroke="currentColor" stroke-width="1.7" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M19.114 5.636a9 9 0 010 12.728M16.463 8.288a5.25 5.25 0 010 7.424M6.75 8.25l4.72-4.72a.75.75 0 011.28.53v15.88a.75.75 0 01-1.28.53l-4.72-4.72H4.51c-.88 0-1.704-.507-1.938-1.354A9.01 9.01 0 012.25 12c0-.83.112-1.633.322-2.396C2.806 8.756 3.63 8.25 4.51 8.25H6.75z" />
+        </svg>
+      </button>
+    </div>
+  </footer>
+
+  <!-- MODAL DE PERSONALIZAÇÃO (+) -->
+  <div id="settingsModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/75 backdrop-blur-sm p-4">
+    <div class="bg-[#230a12] border border-[#c9a468]/35 rounded-2xl w-full max-w-md max-h-[88dvh] flex flex-col overflow-hidden shadow-2xl">
+      <div class="flex items-center justify-between px-5 py-3.5 border-b border-[#c9a468]/20">
+        <div>
+          <h2 class="font-display text-lg text-[#f7e7cb]">Personalizar Álbum</h2>
+          <p class="text-[11px] text-[#d8bfa5]/75">Salvo automaticamente neste navegador</p>
+        </div>
+        <button id="btnCloseSettings" type="button" class="w-8 h-8 rounded-full hover:bg-white/10 flex items-center justify-center text-[#f3e1c4]">✕</button>
+      </div>
+
+      <div class="p-5 space-y-3.5 soft-scroll flex-1 text-sm">
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs text-[#e7c98b] mb-1">Nome 1</label>
+            <input id="cfgName1" type="text" class="w-full bg-black/35 border border-[#c9a468]/30 rounded-lg px-3 py-2 text-[#f9f0e2] text-xs focus:outline-none focus:border-[#e7c98b]" />
+          </div>
+          <div>
+            <label class="block text-xs text-[#e7c98b] mb-1">Nome 2</label>
+            <input id="cfgName2" type="text" class="w-full bg-black/35 border border-[#c9a468]/30 rounded-lg px-3 py-2 text-[#f9f0e2] text-xs focus:outline-none focus:border-[#e7c98b]" />
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs text-[#e7c98b] mb-1">Data e hora do início</label>
+          <input id="cfgStartDate" type="datetime-local" class="w-full bg-black/35 border border-[#c9a468]/30 rounded-lg px-3 py-2 text-[#f9f0e2] text-xs focus:outline-none focus:border-[#e7c98b]" />
+        </div>
+
+        <div>
+          <label class="block text-xs text-[#e7c98b] mb-1">Frase da torre do relógio (Página 3)</label>
+          <input id="cfgClockQuote" type="text" class="w-full bg-black/35 border border-[#c9a468]/30 rounded-lg px-3 py-2 text-[#f9f0e2] text-xs focus:outline-none focus:border-[#e7c98b]" />
+        </div>
+
+        <div>
+          <label class="block text-xs text-[#e7c98b] mb-1">Texto da Carta (Página 4)</label>
+          <textarea id="cfgLetter" rows="5" class="w-full bg-black/35 border border-[#c9a468]/30 rounded-lg px-3 py-2 text-[#f9f0e2] text-xs leading-relaxed focus:outline-none focus:border-[#e7c98b]"></textarea>
+        </div>
+
+        <div class="space-y-2">
+          <label class="block text-xs text-[#e7c98b]">3 Prêmios da Raspadinha (Página 7)</label>
+          <input id="cfgVoucher0" type="text" class="w-full bg-black/35 border border-[#c9a468]/30 rounded-lg px-3 py-1.5 text-[#f9f0e2] text-xs focus:outline-none focus:border-[#e7c98b]" />
+          <input id="cfgVoucher1" type="text" class="w-full bg-black/35 border border-[#c9a468]/30 rounded-lg px-3 py-1.5 text-[#f9f0e2] text-xs focus:outline-none focus:border-[#e7c98b]" />
+          <input id="cfgVoucher2" type="text" class="w-full bg-black/35 border border-[#c9a468]/30 rounded-lg px-3 py-1.5 text-[#f9f0e2] text-xs focus:outline-none focus:border-[#e7c98b]" />
+        </div>
+
+        <div class="space-y-2">
+          <label class="block text-xs text-[#e7c98b]">5 Promessas (Página 9)</label>
+          <input id="cfgPromise0" type="text" class="w-full bg-black/35 border border-[#c9a468]/30 rounded-lg px-3 py-1.5 text-[#f9f0e2] text-xs focus:outline-none focus:border-[#e7c98b]" />
+          <input id="cfgPromise1" type="text" class="w-full bg-black/35 border border-[#c9a468]/30 rounded-lg px-3 py-1.5 text-[#f9f0e2] text-xs focus:outline-none focus:border-[#e7c98b]" />
+          <input id="cfgPromise2" type="text" class="w-full bg-black/35 border border-[#c9a468]/30 rounded-lg px-3 py-1.5 text-[#f9f0e2] text-xs focus:outline-none focus:border-[#e7c98b]" />
+          <input id="cfgPromise3" type="text" class="w-full bg-black/35 border border-[#c9a468]/30 rounded-lg px-3 py-1.5 text-[#f9f0e2] text-xs focus:outline-none focus:border-[#e7c98b]" />
+          <input id="cfgPromise4" type="text" class="w-full bg-black/35 border border-[#c9a468]/30 rounded-lg px-3 py-1.5 text-[#f9f0e2] text-xs focus:outline-none focus:border-[#e7c98b]" />
+        </div>
+      </div>
+
+      <div class="px-5 py-3.5 border-t border-[#c9a468]/20 flex flex-wrap items-center justify-between gap-2 bg-black/25">
+        <button id="btnDownloadHtml" type="button"
+          class="px-3.5 py-2 rounded-xl border border-[#c9a468]/60 text-[#f4d78b] text-xs font-medium hover:bg-[#c9a468]/15 active:scale-95 transition">
+          Baixar álbum pronto (.html)
+        </button>
+        <div class="flex items-center gap-2">
+          <button id="btnResetConfig" type="button" class="text-[11px] text-[#e3a3ad] hover:underline px-1.5 py-1">Restaurar</button>
+          <button id="btnSaveConfig" type="button"
+            class="px-4 py-2 rounded-xl bg-[#c9a468] text-[#22070f] font-semibold text-xs hover:bg-[#e5c27b] active:scale-95 transition">
+            Salvar
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST DISCRETO -->
+  <div id="toastBox" class="fixed top-14 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 transition-opacity duration-300">
+    <div id="toastMsg" class="px-4 py-2 rounded-full bg-[#2a0b15]/95 border border-[#c9a468]/50 text-xs text-[#f8e7cb] shadow-xl whitespace-nowrap"></div>
+  </div>
+
+  <script>
+    /* =========================================================================
+       1. CONFIGURAÇÃO CENTRAL (ATUALIZADA AUTOMATICAMENTE AO BAIXAR O HTML)
+       ========================================================================= */
+    /* __CONFIG_START__ */
+    const DEFAULT_CONFIG = {
+      name1: "Xande",
+      name2: "Rute",
+      startDate: "2026-11-28T20:00",
+      clockQuote: "O tempo passou e só confirmou o que eu já sentia lá no começo: era mesmo pra ser.",
+      letterText: `Rute,
+
+Eu não preciso de grandes discursos para dizer o que mudou desde que você chegou. Mudou o jeito como eu olho para os dias comuns, porque até o silêncio ao seu lado tem graça.
+
+Gosto da calma que você traz, da sua risada sem filtro e da forma como a gente consegue transformar qualquer programa simples na melhor parte da semana. Com você, eu não sinto pressa — só vontade de ficar.
+
+Fiz este pequeno álbum para guardar um pedaço do que estamos construindo. Que a gente continue colecionando noites leves, conversas longas e motivos reais para sorrir juntos.
+
+Com todo meu amor,
+Xande`,
+      vouchers: [
+        "Vale um jantar especial escolhido por você",
+        "Vale um abraço demorado sem pressa",
+        "Vale um passeio inesquecível só nosso"
+      ],
+      promises: [
+        { text: "Cuidar do que temos com calma, escuta e verdade todos os dias.", sealed: false },
+        { text: "Nunca deixar a rotina apagar o carinho nem as risadas à toa.", sealed: false },
+        { text: "Segurar sua mão nos dias leves e ser teu abrigo nos dias difíceis.", sealed: false },
+        { text: "Celebrar cada conquista sua como se fosse a mais importante do mundo.", sealed: false },
+        { text: "Continuar escolhendo você em cada novo capítulo da nossa história.", sealed: false }
+      ]
+    };
+    /* __CONFIG_END__ */
+
+    const STORAGE_KEY = "album_historia_xande_rute_noimg_v1";
+
+    function cloneObj(o) { return JSON.parse(JSON.stringify(o)); }
+
+    function loadConfig() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return cloneObj(DEFAULT_CONFIG);
+        const parsed = JSON.parse(raw);
+        return {
+          ...cloneObj(DEFAULT_CONFIG),
+          ...parsed,
+          vouchers: Array.isArray(parsed.vouchers) && parsed.vouchers.length === 3
+            ? parsed.vouchers : cloneObj(DEFAULT_CONFIG.vouchers),
+          promises: Array.isArray(parsed.promises) && parsed.promises.length === 5
+            ? parsed.promises : cloneObj(DEFAULT_CONFIG.promises)
+        };
+      } catch (e) {
+        return cloneObj(DEFAULT_CONFIG);
+      }
+    }
+
+    let CONFIG = loadConfig();
+
+    function saveConfig() {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(CONFIG)); } catch (e) {}
+    }
+
+    /* =========================================================================
+       2. METADADOS DAS 10 TELAS (CAPA + 9 PÁGINAS)
+       ========================================================================= */
+    const PAGES = [
+      { id: 0, title: "Capa", counter: "Capa" },
+      { id: 1, title: "Ex-Libris", counter: "1 de 9" },
+      { id: 2, title: "Sumário", counter: "2 de 9" },
+      { id: 3, title: "Juntos há...", counter: "3 de 9" },
+      { id: 4, title: "Uma carta pra você", counter: "4 de 9" },
+      { id: 5, title: "A lua daquela noite", counter: "5 de 9" },
+      { id: 6, title: "Dicionário do amor", counter: "6 de 9" },
+      { id: 7, title: "Raspadinha do amor", counter: "7 de 9" },
+      { id: 8, title: "O que a luz revela", counter: "8 de 9" },
+      { id: 9, title: "As promessas", counter: "9 de 9" }
+    ];
+
+    const SUMMARY_ITEMS = [
+      { roman: "I", label: "Juntos há...", page: 3 },
+      { roman: "II", label: "Uma carta pra você", page: 4 },
+      { roman: "III", label: "A lua daquela noite", page: 5 },
+      { roman: "IV", label: "Dicionário do amor", page: 6 },
+      { roman: "V", label: "Raspadinha do amor", page: 7 },
+      { roman: "VI", label: "O que a luz revela", page: 8 },
+      { roman: "VII", label: "As promessas", page: 9 }
+    ];
+
+    let currentPage = 0;
+    let clockInterval = null;
+    let letterOpened = false;
+    let lightFoundSet = new Set();
+    let scratchRevealedSet = new Set();
+
+    /* =========================================================================
+       3. TRILHA SONORA SUAVE (WEB AUDIO API — CAIXINHA DE MÚSICA / PIANO)
+       ========================================================================= */
+    const MusicBox = {
+      playing: false,
+      ctx: null,
+      timer: null,
+      step: 0,
+      notes: [
+        329.63, 392.00, 493.88, 523.25, 493.88, 392.00,
+        293.66, 369.99, 440.00, 493.88, 440.00, 369.99,
+        261.63, 329.63, 392.00, 440.00, 392.00, 329.63,
+        246.94, 329.63, 392.00, 493.88, 392.00, 329.63
+      ],
+      playTone(freq) {
+        if (!this.ctx) return;
+        const now = this.ctx.currentTime;
+        const osc = this.ctx.createOscillator();
+        const gain = this.ctx.createGain();
+        osc.type = "sine";
+        osc.frequency.setValueAtTime(freq, now);
+
+        gain.gain.setValueAtTime(0.0001, now);
+        gain.gain.exponentialRampToValueAtTime(0.05, now + 0.035);
+        gain.gain.exponentialRampToValueAtTime(0.0001, now + 1.4);
+
+        osc.connect(gain);
+        gain.connect(this.ctx.destination);
+        osc.start(now);
+        osc.stop(now + 1.45);
+      },
+      toggle() { this.playing ? this.stop() : this.start(); },
+      start() {
+        try {
+          if (!this.ctx) {
+            const AudioCtx = window.AudioContext || window.webkitAudioContext;
+            this.ctx = new AudioCtx();
+          }
+          if (this.ctx.state === "suspended") this.ctx.resume();
+          this.playing = true;
+          this.playTone(this.notes[this.step % this.notes.length]);
+          this.step++;
+          this.timer = setInterval(() => {
+            this.playTone(this.notes[this.step % this.notes.length]);
+            this.step++;
+          }, 600);
+          this.syncIcon();
+        } catch (e) { this.playing = false; }
+      },
+      stop() {
+        this.playing = false;
+        if (this.timer) { clearInterval(this.timer); this.timer = null; }
+        this.syncIcon();
+      },
+      syncIcon() {
+        document.getElementById("iconAudioOff").classList.toggle("hidden", this.playing);
+        document.getElementById("iconAudioOn").classList.toggle("hidden", !this.playing);
+      }
+    };
+
+    /* =========================================================================
+       4. UTILITÁRIOS (DATAS, LUA, PARTICULAS, TOAST)
+       ========================================================================= */
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function getInitials(sep = " & ") {
+      const i1 = (CONFIG.name1 || "X").trim().charAt(0).toUpperCase();
+      const i2 = (CONFIG.name2 || "R").trim().charAt(0).toUpperCase();
+      return `${i1}${sep}${i2}`;
+    }
+
+    function formatDateDots(isoStr) {
+      const d = new Date(isoStr);
+      if (isNaN(d)) return "28 · 11 · 2026";
+      const dd = String(d.getDate()).padStart(2, "0");
+      const mm = String(d.getMonth() + 1).padStart(2, "0");
+      return `${dd} · ${mm} · ${d.getFullYear()}`;
+    }
+
+    function formatDateLong(isoStr) {
+      const d = new Date(isoStr);
+      if (isNaN(d)) return "28 de novembro de 2026";
+      return d.toLocaleDateString("pt-BR", { day: "numeric", month: "long", year: "numeric" });
+    }
+
+    function formatTimeShort(isoStr) {
+      const d = new Date(isoStr);
+      if (isNaN(d)) return "20:00";
+      return d.toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit" });
+    }
+
+    function getMoonPhase(isoStr) {
+      const d = new Date(isoStr);
+      const refNewMoon = new Date("2000-01-06T18:14:00Z").getTime();
+      const synodic = 29.53058867 * 86400000;
+      const diff = (d.getTime() - refNewMoon) % synodic;
+      const phase = ((diff + synodic) % synodic) / synodic;
+      const illumination = Math.round((1 - Math.cos(phase * 2 * Math.PI)) * 50);
+      let name = "Lua Crescente";
+      if (phase < 0.03 || phase > 0.97) name = "Lua Nova";
+      else if (phase < 0.22) name = "Crescente Côncava";
+      else if (phase < 0.28) name = "Quarto Crescente";
+      else if (phase < 0.47) name = "Gibosa Crescente";
+      else if (phase < 0.53) name = "Lua Cheia";
+      else if (phase < 0.72) name = "Gibosa Minguante";
+      else if (phase < 0.78) name = "Quarto Minguante";
+      else name = "Minguante Côncava";
+      return { illumination, missing: Math.max(8, 100 - illumination), name };
+    }
+
+    let toastTimer = null;
+    function showToast(msg) {
+      const box = document.getElementById("toastBox");
+      document.getElementById("toastMsg").textContent = msg;
+      box.classList.remove("opacity-0");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => box.classList.add("opacity-0"), 2400);
+    }
+
+    function spawnGoldSparkles(container, count = 14) {
+      if (!container) return;
+      const syms = ["✦", "♥", "✧", "•"];
+      for (let i = 0; i < count; i++) {
+        const el = document.createElement("span");
+        el.className = "sparkle-bit";
+        el.textContent = syms[i % syms.length];
+        el.style.left = (12 + Math.random() * 76) + "%";
+        el.style.top = (10 + Math.random() * 24) + "%";
+        el.style.fontSize = (10 + Math.random() * 10) + "px";
+        el.style.color = i % 2 === 0 ? "#c9a468" : "#d6687c";
+        el.style.animationDelay = (Math.random() * 0.25) + "s";
+        container.appendChild(el);
+        setTimeout(() => el.remove(), 1650);
+      }
+    }
+
+    /* =========================================================================
+       5. RENDERIZAÇÃO DAS 10 TELAS (100% SEM IMAGENS)
+       ========================================================================= */
+    function renderPageContent(idx) {
+      const n1 = escapeHtml(CONFIG.name1);
+      const n2 = escapeHtml(CONFIG.name2);
+
+      switch (idx) {
+        /* 0. CAPA */
+        case 0:
+          return `
+            <div class="w-full h-full cover-surface relative flex flex-col items-center justify-between py-6 px-5 text-[#f2d6d8] overflow-hidden">
+              <!-- Moldura ornamental dourada/rosé em SVG -->
+              <svg class="absolute inset-0 w-full h-full pointer-events-none opacity-75" viewBox="0 0 360 522" fill="none" stroke="#e6b8bc" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="16" y="16" width="328" height="490" rx="10" stroke="#c9a468" stroke-opacity="0.42" stroke-dasharray="2 5" />
+                <!-- Lua crescente -->
+                <path d="M46 44a15 15 0 1 0 18 21 12 12 0 1 1-18-21Z" stroke="#c9a468" />
+                <!-- Constelação topo direito -->
+                <path d="M276 42l18 12 22-8 10 20" stroke="#c9a468" stroke-opacity="0.65" stroke-dasharray="2 3" />
+                <circle cx="276" cy="42" r="2" fill="#e7c98b" stroke="none" />
+                <circle cx="294" cy="54" r="2.2" fill="#e6b8bc" stroke="none" />
+                <circle cx="316" cy="46" r="1.8" fill="#e7c98b" stroke="none" />
+                <circle cx="326" cy="66" r="2" fill="#e6b8bc" stroke="none" />
+                <!-- Envelope delicado -->
+                <g transform="translate(26 164) rotate(-8)">
+                  <rect x="0" y="0" width="34" height="22" rx="2" />
+                  <path d="M1 2l16 11L33 2" />
+                  <path d="M17 10c-1.4-1.8-4.2-.8-4.2 1.2 0 2.3 4.2 4.3 4.2 4.3s4.2-2 4.2-4.3c0-2-2.8-3-4.2-1.2Z" fill="#c9a468" stroke="none" />
+                </g>
+                <!-- Ramos finos laterais -->
+                <path d="M324 162c-10 18-10 42 0 60M324 176l-9-5M320 192l-9-4M320 208l-8 5" stroke="#c9a468" stroke-opacity="0.7" />
+                <!-- Flores delicadas na base -->
+                <g transform="translate(44 436)">
+                  <circle cx="14" cy="14" r="10" />
+                  <path d="M14 8c3.5 0 5.5 2.8 4.5 5.5-1 3.5-5.5 4.5-8 1.8-2.5-2.6-.8-7.3 3.5-7.3Z" />
+                  <path d="M14 24v16M14 32c-5-2-8-5-8-5s4-1 8 2.5M14 35c5-2 8-5 8-5s-4-1-8 2.5" />
+                </g>
+                <g transform="translate(284 436)">
+                  <circle cx="14" cy="14" r="10" />
+                  <path d="M14 8c3.5 0 5.5 2.8 4.5 5.5-1 3.5-5.5 4.5-8 1.8-2.5-2.6-.8-7.3 3.5-7.3Z" />
+                  <path d="M14 24v16M14 32c-5-2-8-5-8-5s4-1 8 2.5M14 35c5-2 8-5 8-5s-4-1-8 2.5" />
+                </g>
+                <!-- Estrelas -->
+                <path d="M98 62l1.8 4.5 4.5 1.8-4.5 1.8-1.8 4.5-1.8-4.5-4.5-1.8 4.5-1.8 1.8-4.5Z" fill="#e7c98b" stroke="none" />
+                <path d="M52 316l1.5 4 4 1.5-4 1.5-1.5 4-1.5-4-4-1.5 4-1.5 1.5-4Z" fill="#e6b8bc" stroke="none" />
+                <path d="M310 318l1.8 4.5 4.5 1.8-4.5 1.8-1.8 4.5-1.8-4.5-4.5-1.8 4.5-1.8 1.8-4.5Z" fill="#e7c98b" stroke="none" />
+              </svg>
+
+              <!-- Faixa curva superior -->
+              <div class="relative z-10 w-full flex justify-center mt-1">
+                <svg class="w-64 h-12" viewBox="0 0 260 52">
+                  <defs><path id="coverArcText" d="M 18,44 Q 130,4 242,44" /></defs>
+                  <text fill="#f2d6b3" font-size="10.5" letter-spacing="2.4" class="font-serif-editorial uppercase">
+                    <textPath href="#coverArcText" startOffset="50%" text-anchor="middle">O Álbum da Nossa História</textPath>
+                  </text>
+                </svg>
+              </div>
+
+              <!-- Arco ornamental central com Monograma X & R -->
+              <div class="relative z-10 w-44 h-56 rounded-t-full rounded-b-2xl border border-[#c9a468]/80 bg-gradient-to-b from-[#4f1320]/90 to-[#2e0811]/95 p-2 shadow-2xl flex items-center justify-center">
+                <div class="w-full h-full rounded-t-full rounded-b-xl border border-[#e6b8bc]/45 flex flex-col items-center justify-center relative overflow-hidden">
+                  <div class="absolute inset-0 opacity-30" style="background: radial-gradient(circle at 50% 42%, #e7c98b 0%, transparent 66%);"></div>
+                  <svg class="w-8 h-8 text-[#c9a468] pulse-soft mb-2" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" />
+                  </svg>
+                  <span class="font-display italic text-4xl text-[#f7dfa0] tracking-wider drop-shadow">${getInitials(" &amp; ")}</span>
+                  <div class="flex items-center gap-2 mt-3 text-[#c9a468]/80 text-[10px]">
+                    <span>✦</span>
+                    <span class="w-10 h-[1px] bg-[#c9a468]/60"></span>
+                    <span>✦</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Título principal e fita de data -->
+              <div class="relative z-10 text-center">
+                <h1 class="font-display italic text-3xl sm:text-4xl text-[#faece6] tracking-wide leading-tight drop-shadow">
+                  ${n1} <span class="text-[#c9a468] not-italic">&amp;</span> ${n2}
+                </h1>
+                <div class="mt-2.5 inline-flex items-center px-4 py-1 rounded-full border border-[#c9a468]/55 bg-[#310913]/80">
+                  <span class="text-[10px] tracking-[0.22em] text-[#f4d8b5] uppercase">Desde ${formatDateDots(CONFIG.startDate)}</span>
+                </div>
+                <button type="button" onclick="goToPage(1)"
+                  class="block mx-auto mt-2.5 text-[10px] tracking-[0.18em] uppercase text-[#e6b8bc]/80 hover:text-white transition">
+                  Toque ou deslize para abrir →
+                </button>
+              </div>
+            </div>
+          `;
+
+        /* 1. EX-LIBRIS */
+        case 1:
+          return `
+            <div class="w-full h-full endpaper-surface relative flex items-center justify-center p-6">
+              <div class="absolute inset-3 border border-dotted border-[#c9a468]/55 rounded-md pointer-events-none"></div>
+
+              <div class="relative w-[88%] max-w-[300px] paper-surface rounded-sm shadow-2xl p-3.5 text-center border border-[#c9a468]/60">
+                <div class="border border-[#c9a468]/75 p-3.5">
+                  <div class="border border-[#c9a468]/35 p-3">
+                    <!-- Brasão / Laurel em SVG -->
+                    <svg class="w-24 h-14 mx-auto text-[#9a732e] mb-1.5" viewBox="0 0 120 68" fill="none" stroke="currentColor" stroke-width="1.2">
+                      <path d="M22 44c4-18 18-30 38-30s34 12 38 30" stroke-dasharray="2 2" />
+                      <path d="M28 48c7 6 19 10 32 10s25-4 32-10" />
+                      <path d="M60 22c-3.5-4.5-10.5-1.8-10.5 4.2 0 7 10.5 12.8 10.5 12.8s10.5-5.8 10.5-12.8c0-6-7-8.7-10.5-4.2Z" fill="#c9a468" fill-opacity="0.32" />
+                      <circle cx="60" cy="10" r="2" fill="#c9a468" stroke="none" />
+                    </svg>
+
+                    <p class="text-[9px] tracking-[0.34em] uppercase text-[#8a6530]">Ex-Libris</p>
+                    <p class="font-serif-editorial italic text-sm text-[#5c393c] mt-1.5">Este álbum pertence a</p>
+                    <h2 class="font-display italic text-3xl text-[#5b1725] my-1">${n2}</h2>
+                    <p class="font-serif-editorial text-sm text-[#5c393c]">guardado com carinho por ${n1}</p>
+                    <div class="w-14 h-[1px] bg-[#c9a468]/65 mx-auto my-2.5"></div>
+                    <p class="text-[10px] tracking-wider text-[#8c6936]">Desde ${formatDateLong(CONFIG.startDate)}</p>
+                  </div>
+                </div>
+
+                <!-- Lacre de cera 3D com fitas -->
+                <div class="relative -mt-4 flex flex-col items-center">
+                  <div class="flex gap-2.5 -mb-3">
+                    <div class="w-2.5 h-8 bg-[#5b1725] rotate-12 rounded-b-sm shadow"></div>
+                    <div class="w-2.5 h-8 bg-[#801a31] -rotate-12 rounded-b-sm shadow"></div>
+                  </div>
+                  <div class="wax-seal w-14 h-14 rounded-full flex items-center justify-center border-2 border-[#b52b48]/60">
+                    <span class="font-serif-editorial text-xs font-semibold tracking-wider text-[#f7d7dc]">${getInitials(" &amp; ")}</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          `;
+
+        /* 2. SUMÁRIO */
+        case 2:
+          return `
+            <div class="w-full h-full paper-surface p-5 flex flex-col">
+              <div class="border border-[#c9a468]/75 rounded-sm flex-1 flex flex-col justify-between p-4 min-h-0">
+                <div class="text-center">
+                  <p class="text-[9px] tracking-[0.26em] uppercase text-[#8c6936]">O Álbum de ${n1} &amp; ${n2}</p>
+                  <h2 class="font-display italic text-3xl text-[#4a1420] mt-0.5">Sumário</h2>
+                  <div class="flex items-center justify-center gap-2 mt-1.5 text-[#b58a3d]">
+                    <span class="w-10 h-[1px] bg-[#c9a468]"></span>
+                    <span class="text-xs">♥</span>
+                    <span class="w-10 h-[1px] bg-[#c9a468]"></span>
+                  </div>
+                </div>
+
+                <div class="soft-scroll my-3 space-y-1.5 pr-1">
+                  ${SUMMARY_ITEMS.map(item => `
+                    <button type="button" onclick="goToPage(${item.page})"
+                      class="w-full flex items-baseline gap-2 text-left py-2 px-2 rounded hover:bg-[#c9a468]/18 active:bg-[#c9a468]/30 transition group">
+                      <span class="font-serif-editorial text-xs text-[#967038] w-7 shrink-0">${item.roman}.</span>
+                      <span class="font-serif-editorial text-base text-[#2f171b] group-hover:text-[#5b1725] shrink-0">${item.label}</span>
+                      <span class="flex-1 border-b border-dotted border-[#bfa16c]/80 mx-1"></span>
+                      <span class="font-serif-editorial text-xs text-[#8c6936]">${item.page}</span>
+                    </button>
+                  `).join("")}
+                </div>
+
+                <!-- Ornamento floral dourado em SVG -->
+                <svg class="w-36 h-7 mx-auto text-[#b88f42]" viewBox="0 0 180 32" fill="none" stroke="currentColor" stroke-width="1.2">
+                  <path d="M18 16h54M108 16h54" stroke-opacity="0.65" />
+                  <path d="M90 6c-5 4-5 16 0 20 5-4 5-16 0-20Z" fill="#c9a468" fill-opacity="0.35" />
+                  <path d="M76 16c4-6 10-6 14 0-4 6-10 6-14 0ZM104 16c-4-6-10-6-14 0 4 6 10 6 14 0Z" />
+                </svg>
+              </div>
+            </div>
+          `;
+
+        /* 3. JUNTOS HÁ... */
+        case 3:
+          return `
+            <div class="w-full h-full relative flex flex-col justify-between p-5 text-[#f7ebd8] overflow-hidden"
+              style="background: linear-gradient(180deg, #322758 0%, #6b436b 34%, #cf9074 59%, #2b1636 61%, #1b0d24 100%);">
+
+              <!-- Silhueta de cidade -->
+              <svg class="absolute left-0 right-0 bottom-[33%] w-full h-24 pointer-events-none opacity-45" viewBox="0 0 360 90" preserveAspectRatio="none" fill="#251230">
+                <path d="M0 90V52h24v12h18V36h26v24h16V48h28v42h136V44h24v18h20V32h26v28h18V46h24v44H0Z" />
+              </svg>
+
+              <!-- Torre do Relógio -->
+              <div class="relative z-10 flex flex-col items-center mt-1">
+                <div class="w-16 h-7 rounded-t-xl bg-[#4c324a] border border-[#c9a468]/60 flex items-center justify-center shadow">
+                  <div class="w-3.5 h-3.5 rounded-t-full bg-[#e7c98b]"></div>
+                </div>
+
+                <div class="w-56 bg-gradient-to-b from-[#967268] to-[#68474b] border-2 border-[#c9a468]/60 rounded-t-md px-3 pt-2 pb-3 shadow-2xl flex flex-col items-center">
+                  <p class="text-[10px] tracking-[0.28em] font-serif-editorial text-[#f9e5be] uppercase mb-1.5">Juntos Há</p>
+
+                  <!-- Relógio Analógico ao vivo -->
+                  <svg class="w-24 h-24 drop-shadow" viewBox="0 0 100 100">
+                    <circle cx="50" cy="50" r="45" fill="#f6efe2" stroke="#c9a468" stroke-width="4" />
+                    <circle cx="50" cy="50" r="39" fill="none" stroke="#c9a468" stroke-width="0.8" stroke-dasharray="1.5 3" />
+                    <text x="50" y="19" text-anchor="middle" font-size="8" fill="#4a2328" class="font-serif-editorial">XII</text>
+                    <text x="84" y="53" text-anchor="middle" font-size="8" fill="#4a2328" class="font-serif-editorial">III</text>
+                    <text x="50" y="88" text-anchor="middle" font-size="8" fill="#4a2328" class="font-serif-editorial">VI</text>
+                    <text x="16" y="53" text-anchor="middle" font-size="8" fill="#4a2328" class="font-serif-editorial">IX</text>
+                    <line id="handHour" x1="50" y1="50" x2="50" y2="28" stroke="#2f171b" stroke-width="3" stroke-linecap="round" />
+                    <line id="handMin" x1="50" y1="50" x2="50" y2="20" stroke="#5b1725" stroke-width="2" stroke-linecap="round" />
+                    <line id="handSec" x1="50" y1="54" x2="50" y2="17" stroke="#c9a468" stroke-width="1.2" stroke-linecap="round" />
+                    <circle cx="50" cy="50" r="3" fill="#5b1725" />
+                  </svg>
+
+                  <!-- Flip-clock -->
+                  <div class="grid grid-cols-3 gap-1.5 w-full mt-2.5 text-center">
+                    <div class="flip-digit rounded py-1">
+                      <div id="cntYears" class="text-base font-display text-[#f9e9c8] leading-none">00</div>
+                      <div class="text-[8px] uppercase tracking-wider text-[#e7c98b] mt-0.5">Anos</div>
+                    </div>
+                    <div class="flip-digit rounded py-1">
+                      <div id="cntMonths" class="text-base font-display text-[#f9e9c8] leading-none">00</div>
+                      <div class="text-[8px] uppercase tracking-wider text-[#e7c98b] mt-0.5">Meses</div>
+                    </div>
+                    <div class="flip-digit rounded py-1">
+                      <div id="cntDays" class="text-base font-display text-[#f9e9c8] leading-none">00</div>
+                      <div class="text-[8px] uppercase tracking-wider text-[#e7c98b] mt-0.5">Dias</div>
+                    </div>
+                  </div>
+
+                  <div class="grid grid-cols-3 gap-1.5 w-5/6 mt-1.5 text-center">
+                    <div class="flip-digit rounded py-0.5">
+                      <div id="cntHours" class="text-xs font-display text-[#f9e9c8]">00</div>
+                      <div class="text-[7px] uppercase text-[#e7c98b]/85">Horas</div>
+                    </div>
+                    <div class="flip-digit rounded py-0.5">
+                      <div id="cntMins" class="text-xs font-display text-[#f9e9c8]">00</div>
+                      <div class="text-[7px] uppercase text-[#e7c98b]/85">Min</div>
+                    </div>
+                    <div class="flip-digit rounded py-0.5">
+                      <div id="cntSecs" class="text-xs font-display text-[#f9e9c8]">00</div>
+                      <div class="text-[7px] uppercase text-[#e7c98b]/85">Seg</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Frase e Data -->
+              <div class="relative z-10 text-center px-2 pb-1">
+                <p id="clockModeLabel" class="text-[9px] tracking-[0.25em] uppercase text-[#e7c98b]/90">${n1} &amp; ${n2}</p>
+                <p class="font-serif-editorial italic text-[17px] leading-snug text-[#f9ebd6] mt-1">
+                  “${escapeHtml(CONFIG.clockQuote)}”
+                </p>
+                <p class="text-[10px] text-[#e0c8ad]/80 mt-1.5">
+                  desde ${formatDateLong(CONFIG.startDate)}, às ${formatTimeShort(CONFIG.startDate)}
+                </p>
+              </div>
+            </div>
+          `;
+
+        /* 4. UMA CARTA PRA VOCÊ */
+        case 4:
+          return `
+            <div class="w-full h-full relative flex flex-col justify-between p-5 overflow-hidden"
+              style="background: linear-gradient(180deg, #3b1729 0%, #5c253b 54%, #381c16 55%, #27120e 100%);">
+              <h2 class="font-display italic text-2xl text-center text-[#f7e5c8] drop-shadow">
+                Chegou uma carta pra você
+              </h2>
+
+              <!-- Janela em arco ao entardecer com cortinas -->
+              <div class="relative mx-auto w-44 h-44 rounded-t-full border-4 border-[#e5cfa8]/75 overflow-hidden shadow-inner"
+                style="background: linear-gradient(180deg, #6b4f82 0%, #c9837a 56%, #f5cb97 100%);">
+                <div class="absolute top-0 left-0 w-10 h-full bg-[#f6efe2]/45 rounded-br-3xl"></div>
+                <div class="absolute top-0 right-0 w-10 h-full bg-[#f6efe2]/45 rounded-bl-3xl"></div>
+                <svg class="absolute inset-0 w-full h-full pointer-events-none" viewBox="0 0 180 180" fill="none" stroke="#f6efe2" stroke-opacity="0.55" stroke-width="1.5">
+                  <line x1="90" y1="0" x2="90" y2="180" />
+                  <line x1="0" y1="100" x2="180" y2="100" />
+                  <circle cx="90" cy="126" r="18" fill="#ffe6b0" fill-opacity="0.55" stroke="none" />
+                </svg>
+              </div>
+
+              <!-- Envelope creme detalhado -->
+              <div class="relative z-10 w-full bg-[#f6efe2] rounded-md shadow-2xl border border-[#d5c09b] p-4 overflow-hidden">
+                <div class="absolute top-0 bottom-0 left-1/2 -translate-x-1/2 w-5 bg-[#5b1725]/85 pointer-events-none"></div>
+
+                <div class="relative z-10 flex items-start justify-between">
+                  <div class="bg-[#f6efe2]/90 pr-2 rounded">
+                    <p class="font-display italic text-lg text-[#4c1623] leading-tight">Para: ${n2}</p>
+                    <p class="font-serif-editorial italic text-xs text-[#6d4e46]">De: ${n1}</p>
+                  </div>
+
+                  <!-- Selo postal em SVG + Carimbo -->
+                  <div class="flex items-center gap-1.5">
+                    <div class="w-11 h-11 rounded-full border border-[#7a5832]/50 flex items-center justify-center text-[7px] text-[#7a5832] text-center leading-tight -rotate-12 bg-[#f6efe2]/85">
+                      ${formatDateDots(CONFIG.startDate).replace(/ · /g, "/")}
+                    </div>
+                    <div class="w-11 h-12 rounded-sm border border-dashed border-[#a68149] bg-[#fff9ec] flex flex-col items-center justify-center p-1 shadow-sm rotate-2">
+                      <svg class="w-5 h-5 text-[#5b1725]" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" />
+                      </svg>
+                      <span class="text-[7px] text-[#7a5832] mt-0.5">CORREIO</span>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Lacre clicável -->
+                <div class="relative z-10 flex flex-col items-center mt-2">
+                  <button type="button" id="btnOpenLetter" data-no-swipe="true"
+                    class="wax-seal w-14 h-14 rounded-full flex items-center justify-center text-[#f7d8de] font-serif-editorial text-xs font-semibold hover:scale-105 active:scale-95 transition">
+                    ${getInitials("&amp;")}
+                  </button>
+                  <span class="text-[10px] text-[#6d4c40] bg-[#f6efe2]/90 px-2 rounded mt-1.5">Toque no lacre para abrir</span>
+                </div>
+              </div>
+
+              <!-- Folha da carta pautada -->
+              <div id="letterOverlay" data-no-swipe="true"
+                class="${letterOpened ? "flex" : "hidden"} absolute inset-4 z-20 paper-surface rounded-lg shadow-2xl border border-[#c9a468] p-4 flex-col">
+                <div class="flex items-center justify-between border-b border-[#c9a468]/50 pb-2 mb-2.5">
+                  <span class="font-display italic text-xl text-[#5b1725]">Para ${n2}</span>
+                  <button type="button" id="btnCloseLetter" class="text-xs px-3 py-1 rounded-full bg-[#5b1725]/12 text-[#5b1725] hover:bg-[#5b1725]/20">
+                    Fechar envelope
+                  </button>
+                </div>
+                <div class="soft-scroll flex-1 px-2.5 py-1 rounded paper-lined font-serif-editorial text-[16px] text-[#2f171b] whitespace-pre-line">${escapeHtml(CONFIG.letterText)}</div>
+              </div>
+            </div>
+          `;
+
+        /* 5. A LUA DAQUELA NOITE */
+        case 5: {
+          const moon = getMoonPhase(CONFIG.startDate);
+          return `
+            <div id="moonPage" class="w-full h-full relative flex flex-col items-center justify-between p-5 text-[#f4e8d4] overflow-hidden bg-[#070d1f]">
+              <!-- Estrelas piscando -->
+              <div class="absolute inset-0 pointer-events-none">
+                ${[
+                  [12, 14, 0.2], [26, 28, 1.1], [82, 18, 0.6], [74, 34, 1.8],
+                  [16, 56, 0.9], [88, 52, 1.4], [34, 12, 2.1], [62, 16, 0.4]
+                ].map(([l, t, d]) => `
+                  <span class="star-twinkle absolute w-1 h-1 rounded-full bg-[#f8e7ba]" style="left:${l}%; top:${t}%; animation-delay:${d}s;"></span>
+                `).join("")}
+              </div>
+
+              <!-- Arco das fases da lua -->
+              <div class="relative z-10 flex items-center justify-center gap-2.5 mt-1 opacity-85">
+                ${[0, 1, 2, 3, 4, 5, 6, 7].map(i => `
+                  <div class="w-3.5 h-3.5 rounded-full border border-[#c9a468]/50 overflow-hidden relative bg-[#0c1328]">
+                    <div class="absolute inset-0 bg-[#f2e8cf] rounded-full" style="transform: translateX(${(i - 3.5) * 3.4}px);"></div>
+                  </div>
+                `).join("")}
+              </div>
+
+              <!-- Lua + Medalhão X ♥ R -->
+              <div class="relative z-10 flex flex-col items-center">
+                <div id="moonGlow" class="relative w-32 h-32 rounded-full transition-shadow duration-200"
+                  style="box-shadow: 0 0 28px rgba(240, 226, 192, 0.32);">
+                  <svg class="w-full h-full" viewBox="0 0 120 120">
+                    <defs><clipPath id="moonClip"><circle cx="60" cy="60" r="56" /></clipPath></defs>
+                    <g clip-path="url(#moonClip)">
+                      <circle cx="60" cy="60" r="56" fill="#eee5cf" />
+                      <circle cx="42" cy="42" r="12" fill="#d5cab0" opacity="0.55" />
+                      <circle cx="76" cy="74" r="16" fill="#cec2a6" opacity="0.45" />
+                      <circle cx="52" cy="78" r="8" fill="#d5cab0" opacity="0.5" />
+                      <circle cx="74" cy="36" r="7" fill="#d5cab0" opacity="0.4" />
+                      <circle id="moonShadowCircle" cx="${60 + (moon.illumination * 0.95)}" cy="60" r="56" fill="#070d1f" opacity="0.9" />
+                    </g>
+                  </svg>
+                </div>
+
+                <div id="moonChain" class="w-[2px] h-10 bg-gradient-to-b from-[#e7c98b] to-[#9b7224] transition-all"></div>
+                <button type="button" id="moonLocket" data-no-swipe="true"
+                  class="w-16 h-16 rounded-full bg-gradient-to-br from-[#f6dc93] via-[#c99838] to-[#875c14] p-1 shadow-2xl cursor-grab active:cursor-grabbing touch-none flex items-center justify-center">
+                  <span class="w-full h-full rounded-full border border-[#543508]/60 bg-[#2b1019] flex items-center justify-center font-serif-editorial text-sm font-semibold text-[#f7dfa0]">
+                    ${getInitials(" ♥ ")}
+                  </span>
+                </button>
+              </div>
+
+              <!-- Textos -->
+              <div class="relative z-10 text-center pb-5">
+                <p class="text-[9px] tracking-[0.22em] uppercase text-[#c8d2ea]/80">
+                  ${formatDateLong(CONFIG.startDate)} · ${moon.name}
+                </p>
+                <h2 class="font-display italic text-2xl text-[#f7ebd8] mt-0.5">A lua daquela noite</h2>
+                <p id="moonHint" class="text-[11px] text-[#e7c98b] mt-1">
+                  ↓ Puxe ou toque no medalhão para acender os ${moon.missing}% que faltam
+                </p>
+                <p id="moonSecret" class="hidden font-serif-editorial italic text-sm text-[#fde5b4] mt-1.5 px-2">
+                  “Sob esse mesmo céu, eu escolheria você todas as vezes de novo.” ✨
+                </p>
+              </div>
+
+              <!-- Silhueta de telhados iluminados -->
+              <svg class="absolute bottom-0 left-0 right-0 w-full h-14 pointer-events-none" viewBox="0 0 360 56" preserveAspectRatio="none">
+                <path d="M0 56V34l18-12 18 12v22h12V28l20-14 20 14v28h18V36h28v20h14V26l22-14 22 14v30h24V34l18-10 18 10v22h18V28h32v28h16V32l22-12 20 12v24H0Z" fill="#0d1733" />
+                <rect x="14" y="38" width="5" height="6" fill="#f7d98c" opacity="0.85" />
+                <rect x="64" y="34" width="5" height="6" fill="#f7d98c" opacity="0.75" />
+                <rect x="166" y="32" width="5" height="7" fill="#f7d98c" opacity="0.85" />
+                <rect x="242" y="38" width="5" height="6" fill="#f7d98c" opacity="0.7" />
+                <rect x="326" y="36" width="5" height="6" fill="#f7d98c" opacity="0.85" />
+              </svg>
+            </div>
+          `;
+        }
+
+        /* 6. DICIONÁRIO DO AMOR */
+        case 6: {
+          const entries = [
+            { word: "Nós dois", syl: "nós · dois", cls: "loc. pron.", def: "O menor plural do mundo, mas o único que faz qualquer lugar parecer casa." },
+            { word: "Teu sorriso", syl: "teu · sor·ri·so", cls: "s.m.", def: "A luz mais bonita do meu dia; tem o poder imediato de acalmar qualquer tempestade." },
+            { word: "Sintonia", syl: "sin·to·ni·a", cls: "s.f.", def: "Quando um olhar silencioso já diz tudo o que as palavras nem precisaram tentar." },
+            { word: "Abrigo", syl: "a·bri·go", cls: "s.m.", def: "O espaço exato dentro do teu abraço onde o tempo desacelera e tudo fica bem." },
+            { word: "Sempre", syl: "sem·pre", cls: "adv.", def: "A duração exata que eu desejo para cada capítulo que ainda vamos escrever juntos." }
+          ];
+          return `
+            <div class="w-full h-full paper-surface p-5 flex flex-col">
+              <div class="border border-[#c9a468]/70 rounded-sm flex-1 flex flex-col p-4 min-h-0">
+                <div class="text-center border-b border-[#c9a468]/55 pb-2 mb-2.5">
+                  <p class="text-[9px] tracking-[0.26em] uppercase text-[#8a6633]">Edição Particular</p>
+                  <h2 class="font-display italic text-2xl text-[#4c1522]">Dicionário do Amor</h2>
+                </div>
+
+                <div class="soft-scroll flex-1 space-y-2.5 pr-1">
+                  ${entries.map(e => `
+                    <div class="border-b border-[#d8c49e]/60 pb-2 last:border-b-0">
+                      <div class="flex items-baseline flex-wrap gap-1.5">
+                        <span class="font-display font-semibold text-base text-[#5b1725]">${e.word}</span>
+                        <span class="text-[11px] text-[#8c6936]">[${e.syl}]</span>
+                        <span class="font-serif-editorial italic text-xs text-[#7c5d52]">${e.cls}</span>
+                      </div>
+                      <p class="font-serif-editorial text-[14.5px] text-[#2f171b] leading-snug mt-0.5">${e.def}</p>
+                    </div>
+                  `).join("")}
+                </div>
+              </div>
+            </div>
+          `;
+        }
+
+        /* 7. RASPADINHA DO AMOR */
+        case 7:
+          return `
+            <div id="scratchPage" class="w-full h-full paper-surface p-5 flex flex-col justify-between relative overflow-hidden">
+              <div class="text-center">
+                <p class="text-[9px] tracking-[0.25em] uppercase text-[#8a6633]">Surpresas Escondidas</p>
+                <h2 class="font-display italic text-2xl text-[#4c1522]">Raspadinha do Amor</h2>
+                <p id="scratchProgress" class="text-[11px] text-[#7c5d52]">${scratchRevealedSet.size} de 3 vales revelados</p>
+              </div>
+
+              <div class="space-y-3 my-2 flex-1 flex flex-col justify-center">
+                ${CONFIG.vouchers.map((v, i) => `
+                  <div data-no-swipe="true" class="relative h-24 rounded-xl overflow-hidden border border-[#c9a468] shadow-md bg-[#5b1725] flex items-center justify-center px-4 text-center">
+                    <div class="select-none">
+                      <p class="text-[9px] uppercase tracking-[0.22em] text-[#e7c98b]">Vale #${i + 1}</p>
+                      <p class="font-serif-editorial italic text-base text-[#faefe2] leading-snug mt-0.5">${escapeHtml(v)}</p>
+                    </div>
+                    <canvas id="scratchCanvas${i}" data-no-swipe="true" class="absolute inset-0 w-full h-full touch-none cursor-crosshair"></canvas>
+                  </div>
+                `).join("")}
+              </div>
+
+              <div class="flex items-center justify-center">
+                <button type="button" id="btnResetAllScratch" class="px-4 py-1.5 rounded-full bg-[#5b1725] text-[#f6efe2] text-xs hover:bg-[#731c2e] active:scale-95 transition">
+                  Raspar novamente
+                </button>
+              </div>
+            </div>
+          `;
+
+        /* 8. O QUE A LUZ REVELA */
+        case 8: {
+          const secrets = [
+            { id: 0, x: 26, y: 26, text: "Seu sorriso ilumina o meu dia" },
+            { id: 1, x: 74, y: 34, text: "Meu lugar favorito é ao seu lado" },
+            { id: 2, x: 30, y: 55, text: "Amo a paz que você me traz" },
+            { id: 3, x: 72, y: 66, text: "Obrigado por ser tão você" },
+            { id: 4, x: 50, y: 80, text: `${n1} ♥ ${n2}` }
+          ];
+          return `
+            <div id="lightStage" data-no-swipe="true" class="w-full h-full relative bg-[#0b0812] overflow-hidden touch-none select-none flex flex-col justify-between p-5">
+              <!-- Constelações douradas -->
+              <svg class="absolute inset-0 w-full h-full pointer-events-none opacity-45" viewBox="0 0 360 520" fill="none" stroke="#c9a468" stroke-width="0.7" stroke-dasharray="2 4">
+                <path d="M93 135 L266 176 L108 286 L259 343 L180 416" />
+              </svg>
+
+              <!-- Segredos escondidos -->
+              ${secrets.map(s => `
+                <div data-secret-id="${s.id}" class="secret-spot absolute -translate-x-1/2 -translate-y-1/2 text-center px-2 pointer-events-none"
+                  style="left:${s.x}%; top:${s.y}%; max-width: 155px;">
+                  <span class="block text-[#e7c98b] text-xs mb-0.5">✦</span>
+                  <p class="font-serif-editorial italic text-sm text-[#fde5a8] leading-tight drop-shadow">${s.text}</p>
+                </div>
+              `).join("")}
+
+              <!-- Máscara de escuridão com feixe de luz -->
+              <div id="lightMask" class="absolute inset-0 pointer-events-none transition-opacity duration-500"
+                style="background: radial-gradient(circle 92px at 50% 48%, rgba(255,220,145,0.06) 0%, rgba(11,8,18,0.97) 72%);">
+              </div>
+
+              <div class="relative z-10 text-center pointer-events-none">
+                <h2 class="font-display italic text-2xl text-[#f7e5c8]">O que a luz revela</h2>
+                <p class="text-[10px] text-[#e7c98b]/90">Arraste o dedo para iluminar os segredos</p>
+              </div>
+
+              <div class="relative z-10 flex items-center justify-between gap-2">
+                <span id="lightCounter" class="text-[11px] text-[#ebd5a7] bg-black/50 px-3 py-1 rounded-full border border-[#c9a468]/35">
+                  ${lightFoundSet.size} de 5 segredos
+                </span>
+                <button type="button" id="btnLightAll" data-no-swipe="true"
+                  class="px-3 py-1 rounded-full bg-[#c9a468] text-[#1a070c] text-[11px] font-semibold">
+                  Acender tudo
+                </button>
+              </div>
+            </div>
+          `;
+        }
+
+        /* 9. AS PROMESSAS */
+        case 9:
+          return `
+            <div id="promisesPage" class="w-full h-full paper-surface p-5 flex flex-col justify-between relative overflow-hidden">
+              <div class="border border-[#c9a468]/75 rounded-sm flex-1 flex flex-col justify-between p-4 min-h-0">
+                <div class="text-center">
+                  <p class="text-[9px] tracking-[0.26em] uppercase text-[#8a6633]">Capítulo Final</p>
+                  <h2 class="font-display italic text-2xl text-[#4c1522]">As Promessas</h2>
+                  <p class="text-[10px] text-[#7c5d52]">Toque em cada promessa para selar</p>
+                </div>
+
+                <div class="soft-scroll flex-1 my-2.5 space-y-2 pr-1">
+                  ${CONFIG.promises.map((p, i) => `
+                    <button type="button" onclick="togglePromise(${i})"
+                      class="w-full text-left bg-[#fbf6eb] border ${p.sealed ? "border-[#c9a468]" : "border-[#d8c49e]"} rounded-lg px-3 py-2 flex items-center justify-between gap-2 hover:border-[#b58a3d] transition">
+                      <span class="font-serif-editorial text-[14.5px] text-[#2f171b] leading-snug">${escapeHtml(p.text)}</span>
+                      ${p.sealed
+                        ? `<span class="stamp-pop shrink-0 text-[9px] font-semibold uppercase tracking-wider px-2 py-0.5 rounded border border-[#b8892d] text-[#8c6419] bg-[#c9a468]/20">✦ Selada</span>`
+                        : `<span class="shrink-0 w-5 h-5 rounded-full border border-[#c9a468]/70"></span>`
+                      }
+                    </button>
+                  `).join("")}
+                </div>
+
+                <div class="pt-2 border-t border-[#d9c49d] flex items-center justify-between gap-2">
+                  <p class="font-display italic text-base text-[#5b1725]">Com todo meu amor, ${n1}</p>
+                  <button type="button" onclick="goToPage(0)"
+                    class="px-3.5 py-1.5 rounded-lg bg-[#5b1725] text-[#f6efe2] text-xs hover:bg-[#731c2e] active:scale-95 transition">
+                    Voltar à capa
+                  </button>
+                </div>
+              </div>
+            </div>
+          `;
+      }
+    }
+
+    /* =========================================================================
+       6. INICIALIZAÇÃO DAS INTERAÇÕES DE CADA PÁGINA
+       ========================================================================= */
+    function initPageInteractions(idx) {
+      if (clockInterval) { clearInterval(clockInterval); clockInterval = null; }
+
+      // Página 3: Relógio + Flip-Clock
+      if (idx === 3) {
+        const updateClock = () => {
+          const now = new Date();
+          const start = new Date(CONFIG.startDate);
+          const isFuture = start > now;
+          let diffSec = Math.floor(Math.abs(now - start) / 1000);
+
+          const years = Math.floor(diffSec / (365.25 * 86400));
+          diffSec -= Math.floor(years * 365.25 * 86400);
+          const months = Math.floor(diffSec / (30.44 * 86400));
+          diffSec -= Math.floor(months * 30.44 * 86400);
+          const days = Math.floor(diffSec / 86400);
+          diffSec -= days * 86400;
+          const hours = Math.floor(diffSec / 3600);
+          diffSec -= hours * 3600;
+          const mins = Math.floor(diffSec / 60);
+          const secs = diffSec % 60;
+
+          const pad = v => String(v).padStart(2, "0");
+          const set = (id, v) => { const el = document.getElementById(id); if (el) el.textContent = pad(v); };
+          set("cntYears", years); set("cntMonths", months); set("cntDays", days);
+          set("cntHours", hours); set("cntMins", mins); set("cntSecs", secs);
+
+          const lbl = document.getElementById("clockModeLabel");
+          if (lbl) lbl.textContent = isFuture ? `Contagem regressiva · ${CONFIG.name1} & ${CONFIG.name2}` : `${CONFIG.name1} & ${CONFIG.name2}`;
+
+          const hDeg = ((now.getHours() % 12) + now.getMinutes() / 60) * 30;
+          const mDeg = (now.getMinutes() + now.getSeconds() / 60) * 6;
+          const sDeg = now.getSeconds() * 6;
+          const rot = (id, deg) => { const el = document.getElementById(id); if (el) el.setAttribute("transform", `rotate(${deg} 50 50)`); };
+          rot("handHour", hDeg); rot("handMin", mDeg); rot("handSec", sDeg);
+        };
+        updateClock();
+        clockInterval = setInterval(updateClock, 1000);
+      }
+
+      // Página 4: Envelope da Carta
+      if (idx === 4) {
+        const btnOpen = document.getElementById("btnOpenLetter");
+        const btnClose = document.getElementById("btnCloseLetter");
+        const overlay = document.getElementById("letterOverlay");
+        if (btnOpen) btnOpen.addEventListener("click", () => {
+          letterOpened = true;
+          overlay.classList.remove("hidden");
+          overlay.classList.add("flex");
+        });
+        if (btnClose) btnClose.addEventListener("click", () => {
+          letterOpened = false;
+          overlay.classList.add("hidden");
+          overlay.classList.remove("flex");
+        });
+      }
+
+      // Página 5: Medalhão da Lua (arrastar ou tocar)
+      if (idx === 5) {
+        const locket = document.getElementById("moonLocket");
+        const chain = document.getElementById("moonChain");
+        const shadow = document.getElementById("moonShadowCircle");
+        const glow = document.getElementById("moonGlow");
+        const hint = document.getElementById("moonHint");
+        const secret = document.getElementById("moonSecret");
+        let dragging = false, moved = false, startY = 0, lit = false;
+
+        const completeMoon = () => {
+          if (lit) return;
+          lit = true;
+          dragging = false;
+          shadow.setAttribute("opacity", "0");
+          glow.style.boxShadow = "0 0 72px rgba(255, 232, 168, 0.92)";
+          hint.classList.add("hidden");
+          secret.classList.remove("hidden");
+          spawnGoldSparkles(document.getElementById("moonPage"), 16);
+          setTimeout(() => { chain.style.height = "40px"; locket.style.transform = "translateY(0)"; }, 220);
+        };
+
+        locket.addEventListener("pointerdown", (e) => {
+          e.stopPropagation();
+          dragging = true; moved = false; startY = e.clientY;
+          locket.setPointerCapture(e.pointerId);
+        });
+        locket.addEventListener("pointermove", (e) => {
+          if (!dragging || lit) return;
+          e.preventDefault();
+          const pull = Math.max(0, Math.min(72, e.clientY - startY));
+          if (pull > 6) moved = true;
+          chain.style.height = (40 + pull) + "px";
+          locket.style.transform = `translateY(${pull * 0.22}px)`;
+          const ratio = pull / 72;
+          shadow.setAttribute("opacity", String(Math.max(0, 0.9 - ratio * 0.9)));
+          glow.style.boxShadow = `0 0 ${28 + ratio * 48}px rgba(255, 232, 168, ${0.32 + ratio * 0.6})`;
+          if (ratio >= 0.8) completeMoon();
+        });
+        const endDrag = () => {
+          if (!dragging) return;
+          dragging = false;
+          if (!moved && !lit) { completeMoon(); return; }
+          chain.style.height = "40px";
+          locket.style.transform = "translateY(0)";
+          if (!lit) {
+            shadow.setAttribute("opacity", "0.9");
+            glow.style.boxShadow = "0 0 28px rgba(240, 226, 192, 0.32)";
+          }
+        };
+        locket.addEventListener("pointerup", endDrag);
+        locket.addEventListener("pointercancel", endDrag);
+      }
+
+      // Página 7: 3 Raspadinhas em HTML5 Canvas
+      if (idx === 7) {
+        const updateProg = () => {
+          const el = document.getElementById("scratchProgress");
+          if (el) el.textContent = `${scratchRevealedSet.size} de 3 vales revelados`;
+        };
+
+        const cards = [0, 1, 2].map(i => {
+          const canvas = document.getElementById(`scratchCanvas${i}`);
+          const ctx = canvas.getContext("2d");
+          let drawing = false;
+
+          const fillGold = () => {
+            canvas.width = canvas.offsetWidth || 280;
+            canvas.height = canvas.offsetHeight || 96;
+            canvas.style.opacity = "1";
+            canvas.style.pointerEvents = "auto";
+            ctx.globalCompositeOperation = "source-over";
+            const grad = ctx.createLinearGradient(0, 0, canvas.width, canvas.height);
+            grad.addColorStop(0, "#e7c98b");
+            grad.addColorStop(0.5, "#c29244");
+            grad.addColorStop(1, "#e7c98b");
+            ctx.fillStyle = grad;
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+            ctx.fillStyle = "rgba(68, 38, 8, 0.65)";
+            ctx.font = "italic 16px 'Cormorant Garamond', Georgia, serif";
+            ctx.textAlign = "center";
+            ctx.fillText(`Raspe o Vale #${i + 1} ♥`, canvas.width / 2, canvas.height / 2 + 5);
+          };
+
+          const reveal = () => {
+            if (scratchRevealedSet.has(i)) return;
+            scratchRevealedSet.add(i);
+            canvas.style.transition = "opacity 0.45s ease";
+            canvas.style.opacity = "0";
+            canvas.style.pointerEvents = "none";
+            updateProg();
+            spawnGoldSparkles(document.getElementById("scratchPage"), 12);
+          };
+
+          const checkPct = () => {
+            if (scratchRevealedSet.has(i)) return;
+            const data = ctx.getImageData(0, 0, canvas.width, canvas.height).data;
+            let cleared = 0;
+            const total = data.length / 16;
+            for (let p = 3; p < data.length; p += 16) if (data[p] === 0) cleared++;
+            if (cleared / total >= 0.45) reveal();
+          };
+
+          const scratchAt = (cx, cy) => {
+            const rect = canvas.getBoundingClientRect();
+            const x = (cx - rect.left) * (canvas.width / rect.width);
+            const y = (cy - rect.top) * (canvas.height / rect.height);
+            ctx.globalCompositeOperation = "destination-out";
+            ctx.beginPath();
+            ctx.arc(x, y, 18, 0, Math.PI * 2);
+            ctx.fill();
+          };
+
+          if (scratchRevealedSet.has(i)) {
+            canvas.style.opacity = "0";
+            canvas.style.pointerEvents = "none";
+          } else {
+            fillGold();
+          }
+
+          canvas.addEventListener("pointerdown", (e) => {
+            e.stopPropagation();
+            drawing = true;
+            canvas.setPointerCapture(e.pointerId);
+            scratchAt(e.clientX, e.clientY);
+          });
+          canvas.addEventListener("pointermove", (e) => {
+            if (!drawing) return;
+            e.preventDefault();
+            scratchAt(e.clientX, e.clientY);
+          });
+          canvas.addEventListener("pointerup", () => {
+            if (!drawing) return;
+            drawing = false;
+            checkPct();
+          });
+
+          return { fillGold };
+        });
+
+        document.getElementById("btnResetAllScratch").addEventListener("click", () => {
+          scratchRevealedSet.clear();
+          cards.forEach(c => c.fillGold());
+          updateProg();
+        });
+      }
+
+      // Página 8: Lanterna interativa
+      if (idx === 8) {
+        const stage = document.getElementById("lightStage");
+        const mask = document.getElementById("lightMask");
+        const counter = document.getElementById("lightCounter");
+        const btnAll = document.getElementById("btnLightAll");
+        const spots = Array.from(stage.querySelectorAll(".secret-spot"));
+        let allLit = false;
+
+        const updateCounter = () => {
+          counter.textContent = `${lightFoundSet.size} de 5 segredos`;
+        };
+
+        const moveLight = (cx, cy) => {
+          if (allLit) return;
+          const rect = stage.getBoundingClientRect();
+          const xPct = ((cx - rect.left) / rect.width) * 100;
+          const yPct = ((cy - rect.top) / rect.height) * 100;
+          mask.style.background = `radial-gradient(circle 92px at ${xPct}% ${yPct}%, rgba(255,220,145,0.06) 0%, rgba(11,8,18,0.97) 72%)`;
+
+          const prev = lightFoundSet.size;
+          spots.forEach(sp => {
+            const sr = sp.getBoundingClientRect();
+            if (Math.hypot(cx - (sr.left + sr.width / 2), cy - (sr.top + sr.height / 2)) < 72) {
+              lightFoundSet.add(Number(sp.dataset.secretId));
+            }
+          });
+          if (lightFoundSet.size !== prev) updateCounter();
+        };
+
+        stage.addEventListener("pointermove", (e) => { e.preventDefault(); moveLight(e.clientX, e.clientY); });
+        stage.addEventListener("pointerdown", (e) => { moveLight(e.clientX, e.clientY); });
+
+        btnAll.addEventListener("click", (e) => {
+          e.stopPropagation();
+          allLit = !allLit;
+          mask.style.opacity = allLit ? "0" : "1";
+          btnAll.textContent = allLit ? "Voltar lanterna" : "Acender tudo";
+          if (allLit) {
+            [0, 1, 2, 3, 4].forEach(id => lightFoundSet.add(id));
+            updateCounter();
+          }
+        });
+      }
+    }
+
+    window.togglePromise = function(i) {
+      CONFIG.promises[i].sealed = !CONFIG.promises[i].sealed;
+      saveConfig();
+      renderPage(9, "none");
+      if (CONFIG.promises[i].sealed) {
+        spawnGoldSparkles(document.getElementById("promisesPage"), 10);
+      }
+    };
+
+    /* =========================================================================
+       7. NAVEGAÇÃO DO LIVRO (SETAS, RÉGUA, SWIPE E TECLADO)
+       ========================================================================= */
+    function renderPage(targetIdx, direction = "next") {
+      currentPage = Math.max(0, Math.min(PAGES.length - 1, targetIdx));
+      const mount = document.getElementById("pageMount");
+      mount.className = "page-layer";
+      mount.innerHTML = renderPageContent(currentPage);
+
+      if (direction === "next") { void mount.offsetWidth; mount.classList.add("page-enter-next"); }
+      else if (direction === "prev") { void mount.offsetWidth; mount.classList.add("page-enter-prev"); }
+
+      document.getElementById("topBarTitle").innerHTML = `
+        <span class="font-medium text-[#f9e7c8]">${escapeHtml(CONFIG.name1)} &amp; ${escapeHtml(CONFIG.name2)}</span>
+        <span class="mx-1.5 text-[#c9a468]/60">—</span>
+        <span class="text-[#e7d4ba]/80">${PAGES[currentPage].title}</span>
+      `;
+      document.getElementById("pageCounterText").textContent = PAGES[currentPage].counter;
+      document.getElementById("btnPrev").disabled = currentPage === 0;
+      document.getElementById("btnNext").disabled = currentPage === PAGES.length - 1;
+
+      updateRuler();
+      initPageInteractions(currentPage);
+    }
+
+    window.goToPage = function(idx) {
+      renderPage(idx, idx >= currentPage ? "next" : "prev");
+    };
+
+    function updateRuler() {
+      const ruler = document.getElementById("pageRuler");
+      ruler.innerHTML = PAGES.map((_, i) => {
+        const active = i === currentPage;
+        return `<span class="rounded-full transition-all ${active ? "h-4 w-[3px] bg-[#e7c98b]" : "h-2 w-[2px] bg-[#e7d4ba]/30"}"></span>`;
+      }).join("");
+    }
+
+    document.getElementById("btnGoCover").addEventListener("click", () => goToPage(0));
+    document.getElementById("btnSummary").addEventListener("click", () => goToPage(2));
+    document.getElementById("btnPrev").addEventListener("click", () => goToPage(currentPage - 1));
+    document.getElementById("btnNext").addEventListener("click", () => goToPage(currentPage + 1));
+    document.getElementById("btnAudio").addEventListener("click", () => MusicBox.toggle());
+
+    // Régua clicável e arrastável
+    const rulerEl = document.getElementById("pageRuler");
+    const jumpFromRuler = (cx) => {
+      const rect = rulerEl.getBoundingClientRect();
+      const ratio = Math.max(0, Math.min(0.999, (cx - rect.left) / rect.width));
+      const idx = Math.floor(ratio * PAGES.length);
+      if (idx !== currentPage) goToPage(idx);
+    };
+    let rulerDrag = false;
+    rulerEl.addEventListener("pointerdown", (e) => { rulerDrag = true; rulerEl.setPointerCapture(e.pointerId); jumpFromRuler(e.clientX); });
+    rulerEl.addEventListener("pointermove", (e) => { if (rulerDrag) jumpFromRuler(e.clientX); });
+    rulerEl.addEventListener("pointerup", () => { rulerDrag = false; });
+
+    // Swipe horizontal no livro
+    const bookShell = document.getElementById("bookShell");
+    let swipeX = 0, swipeY = 0, swipeOk = false;
+    bookShell.addEventListener("touchstart", (e) => {
+      if (e.target.closest("[data-no-swipe='true']")) { swipeOk = false; return; }
+      swipeOk = true;
+      swipeX = e.touches[0].clientX;
+      swipeY = e.touches[0].clientY;
+    }, { passive: true });
+
+    bookShell.addEventListener("touchend", (e) => {
+      if (!swipeOk) return;
+      const dx = e.changedTouches[0].clientX - swipeX;
+      const dy = e.changedTouches[0].clientY - swipeY;
+      if (Math.abs(dx) > 46 && Math.abs(dx) > Math.abs(dy) * 1.3) {
+        if (dx < 0 && currentPage < PAGES.length - 1) goToPage(currentPage + 1);
+        else if (dx > 0 && currentPage > 0) goToPage(currentPage - 1);
+      }
+    }, { passive: true });
+
+    window.addEventListener("keydown", (e) => {
+      if (document.getElementById("settingsModal").classList.contains("flex")) return;
+      if (e.key === "ArrowRight") goToPage(currentPage + 1);
+      if (e.key === "ArrowLeft") goToPage(currentPage - 1);
+    });
+
+    /* =========================================================================
+       8. MODAL DE PERSONALIZAÇÃO (+) & EXPORTAÇÃO DO HTML PRONTO
+       ========================================================================= */
+    const settingsModal = document.getElementById("settingsModal");
+
+    function openSettings() {
+      document.getElementById("cfgName1").value = CONFIG.name1;
+      document.getElementById("cfgName2").value = CONFIG.name2;
+      document.getElementById("cfgStartDate").value = (CONFIG.startDate || "").slice(0, 16);
+      document.getElementById("cfgClockQuote").value = CONFIG.clockQuote;
+      document.getElementById("cfgLetter").value = CONFIG.letterText;
+      [0, 1, 2].forEach(i => document.getElementById(`cfgVoucher${i}`).value = CONFIG.vouchers[i] || "");
+      [0, 1, 2, 3, 4].forEach(i => document.getElementById(`cfgPromise${i}`).value = CONFIG.promises[i]?.text || "");
+      settingsModal.classList.remove("hidden");
+      settingsModal.classList.add("flex");
+    }
+
+    function readSettingsForm() {
+      CONFIG.name1 = document.getElementById("cfgName1").value.trim() || "Xande";
+      CONFIG.name2 = document.getElementById("cfgName2").value.trim() || "Rute";
+      const dt = document.getElementById("cfgStartDate").value;
+      if (dt) CONFIG.startDate = dt;
+      CONFIG.clockQuote = document.getElementById("cfgClockQuote").value.trim() || DEFAULT_CONFIG.clockQuote;
+      CONFIG.letterText = document.getElementById("cfgLetter").value;
+      CONFIG.vouchers = [0, 1, 2].map(i => document.getElementById(`cfgVoucher${i}`).value.trim() || DEFAULT_CONFIG.vouchers[i]);
+      CONFIG.promises = [0, 1, 2, 3, 4].map(i => ({
+        text: document.getElementById(`cfgPromise${i}`).value.trim() || DEFAULT_CONFIG.promises[i].text,
+        sealed: Boolean(CONFIG.promises[i]?.sealed)
+      }));
+    }
+
+    document.getElementById("btnOpenSettings").addEventListener("click", openSettings);
+    document.getElementById("btnCloseSettings").addEventListener("click", () => {
+      settingsModal.classList.add("hidden");
+      settingsModal.classList.remove("flex");
+    });
+
+    document.getElementById("btnSaveConfig").addEventListener("click", () => {
+      readSettingsForm();
+      saveConfig();
+      settingsModal.classList.add("hidden");
+      settingsModal.classList.remove("flex");
+      renderPage(currentPage, "none");
+      showToast("Alterações salvas!");
+    });
+
+    document.getElementById("btnResetConfig").addEventListener("click", () => {
+      localStorage.removeItem(STORAGE_KEY);
+      CONFIG = cloneObj(DEFAULT_CONFIG);
+      settingsModal.classList.add("hidden");
+      settingsModal.classList.remove("flex");
+      renderPage(currentPage, "none");
+      showToast("Padrão restaurado.");
+    });
+
+    document.getElementById("btnDownloadHtml").addEventListener("click", () => {
+      readSettingsForm();
+      saveConfig();
+      const rawHtml = "<!DOCTYPE html>\n" + document.documentElement.outerHTML;
+      const serialized = JSON.stringify(CONFIG, null, 2);
+      const updatedHtml = rawHtml.replace(
+        /\/\* __CONFIG_START__ \*\/[\s\S]*?\/\* __CONFIG_END__ \*\//,
+        `/* __CONFIG_START__ */\n    const DEFAULT_CONFIG = ${serialized};\n    /* __CONFIG_END__ */`
+      );
+      const blob = new Blob([updatedHtml], { type: "text/html;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "index.html";
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(url);
+      showToast("Álbum index.html baixado!");
+    });
+
+    // Inicializa na Capa
+    renderPage(0, "none");
+  </script>
+</body>
+</html>
